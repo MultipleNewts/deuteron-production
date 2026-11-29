@@ -3,6 +3,7 @@ import numpy as np
 from scipy.constants import c
 
 
+# a class for handling and processing four-vector information
 class FourVector:
     def __init__(self, p):
         """
@@ -12,11 +13,6 @@ class FourVector:
             ----------
             p : `array`
                 the original momentum four-vector of form `[p0, p1, p2, p3] = [E, px*c, py*c, pz*c]`
-
-            Returns
-            -------
-            ph : `type`
-                lorem ipsum dolor sit amet
         """
         self.p = np.array(p, dtype=float)
 
@@ -48,6 +44,15 @@ class FourVector:
         self.p = np.array(p, dtype=float)
 
     def get_velo(self):
+        """
+            Finds the velocity vector of the frame relative to the lab,
+            using p=gamma*m*v and E=gamma*m*c
+
+            Returns
+            -------
+            velocity : `array`
+                the velocity vector of the particle's stationary frame relative to lab frame
+        """
         E = self.p[0]
         scale = E/c
         return np.array([self.p[1], self.p[2], self.p[3]])/scale
@@ -116,6 +121,7 @@ class FourVector:
 
 
 # %%
+# testing data to check formulae
 if __name__ == "__main__":
     four_vectors = np.array([
         [938, 0, 0, 0],

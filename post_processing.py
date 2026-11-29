@@ -23,6 +23,19 @@ def get_cross_section(deuterons, nevents):
 
 
 def get_trans_momentum(deuteron):
+    """
+        Computes the transverse momentum of a provided deuteron
+
+        Parameters
+        ----------
+        deuteron : `Deuteron`
+            an instance of the Deuteron class
+
+        Returns
+        -------
+        p_T : `float`
+            the transverse momentum of the Deuteron
+    """
     vect = deuteron.vector.p
     px = vect[1]
     py = vect[2]

@@ -5,11 +5,13 @@ import dal_raklev_equations as dr
 import numpy as np
 import random
 
+# define valid pairings of Hadrons to make deuterons
 valid_combs = [
     [dp.Hadron.PROTON, dp.Hadron.NEUTRON],
     [dp.Hadron.NEUTRON, dp.Hadron.PROTON],
 ]
 
+# expands the above for the Dal-Raklev model
 DR_valid_combs = [
     [dp.Hadron.PROTON, dp.Hadron.NEUTRON],
     [dp.Hadron.NEUTRON, dp.Hadron.PROTON],
@@ -17,11 +19,14 @@ DR_valid_combs = [
     [dp.Hadron.NEUTRON, dp.Hadron.NEUTRON],
 ]
 
+# constants used throughout code
 deut_mass = 1.8756129
 pi0_mass = 0.1349768
 pi_pm_mass = 0.13957039
 
 
+# finds the valid combinations of particles,
+# ensuring they are a valid combo listed above and the same MatterType
 def get_all_pairs(particles):
     pairs = []
     if pairs is not None:
@@ -37,6 +42,7 @@ def get_all_pairs(particles):
         return np.array([])
 
 
+# computes k for a pair of particles
 def find_k(particles):
     p1 = particles[0]
     p2 = particles[1]
@@ -44,6 +50,7 @@ def find_k(particles):
     return np.sqrt(np.sum(np.power(p_diff, 2)))
 
 
+# validates the pair using the k-cutoff method
 def validate_pair(pair, cutoff):
     pair.com()
     k = find_k(pair.particles)
@@ -53,6 +60,7 @@ def validate_pair(pair, cutoff):
     return False
 
 
+# uses the Dal-Raklev model to determine the decay pathway based on k
 def dr_validate(pair):
     pair.com()
     k = find_k(pair.particles)
@@ -75,6 +83,7 @@ def dr_validate(pair):
         return choice
 
 
+# forms valid particle pairs that could make deuterons using the coalescence model
 def get_valid_pairs(event, max_depth, cutoff):
     particles = event.particles
     pairs = get_all_pairs(particles)
@@ -93,6 +102,7 @@ def get_valid_pairs(event, max_depth, cutoff):
     return np.array(valid_pairs)
 
 
+# forms valid particle pairs that could make deuterons using the Dal-Raklev model
 def get_dr_valid_pairs(event, max_depth):
     particles = event.particles
     pairs = get_all_pairs(particles)
@@ -113,6 +123,9 @@ def get_dr_valid_pairs(event, max_depth):
     return np.array(valid_pairs)
 
 
+# after the decay we consider the Deuteron and then all other products as a single combined system
+# depending on the decay pathway, the common momentum of the Deuteron and Other Products in the CoM
+# frame is calculated thusly
 def get_common_p(invar_mass, path):
     m1 = deut_mass
     if path == 2:
@@ -130,6 +143,7 @@ def get_common_p(invar_mass, path):
     return scale*np.sqrt(term1*term2)
 
 
+# forms deuterons from valid pairings using the Dal-Raklev model
 def form_dr_deuterons(event, max_depth=50):
     valid_pairs = get_dr_valid_pairs(event, max_depth)
     deuterons = []
@@ -150,6 +164,7 @@ def form_dr_deuterons(event, max_depth=50):
     return None
 
 
+# samples isotropically on a unit sphere
 def isotropic_sample():
     """
         Returns a uniformly random direction on a sphere
@@ -165,6 +180,7 @@ def isotropic_sample():
     return coords
 
 
+# forms deuterons from valid pairings using the coalescence model
 def form_deuterons(event, max_depth=50, cutoff=0.1):
     valid_pairs = get_valid_pairs(event, max_depth, cutoff)
     deuterons = []

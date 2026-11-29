@@ -4,6 +4,7 @@ import combinations as cmb
 from data_parser import Hadron
 import matplotlib.pyplot as plt
 
+# best fit values obtained from the Dal-Raklev paper
 # index goes a_{-1} to a_{10} then b_{1} and b_{2}
 pn_dg_bestfit_vals = [
     2.30346,
@@ -36,6 +37,7 @@ pn_pipm_bestfit_vals = [
 ]
 
 
+# defines the cross-section using the formulae from the Dal-Raklev paper
 def pn_dg_cross(k):
     """
         Computes the cross section for a value k for the:
@@ -135,6 +137,7 @@ def pn_pipm_cross(k):
 
 
 # %%
+# for testing, used to obtain the cross-sections graph
 if __name__ == "__main__":
     pp = [Hadron.PROTON, Hadron.PROTON]
     pn = [Hadron.PROTON, Hadron.NEUTRON]

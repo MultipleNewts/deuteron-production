@@ -37,6 +37,7 @@ class Particle:
         self.vector.shift_to_v(V)
         other.vector.shift_to_v(V)
 
+    # define addition and subtraction using Particle FourVectors
     def __add__(self, other):
         return FourVector(self.vector.p + other.vector.p)
 
@@ -52,6 +53,7 @@ class ParticleEvent:
     particles: np.ndarray
 
 
+# a dataclass for managing pairs of particles that could/will form a deuteron
 @dataclass
 class Pairing:
     mat_type: MatterType
@@ -62,27 +64,34 @@ class Pairing:
     def __post_init__(self):
         self.cm_velo = self.get_pair_v()
 
+    # shift the particles into a frame defined by a vector V
     def shift(self, V):
         self.particles[0].vector.shift_to_v(V)
         self.particles[1].vector.shift_to_v(V)
 
+    # shift the particles to their CoM frame
     def com(self):
         self.shift(self.cm_velo)
 
+    # shift the particles back to lab frame
     def lab(self):
         self.shift(-self.cm_velo)
 
+    # finds the combined system values
     def get_inter_particle(self):
         return self.particles[0] + self.particles[1]
 
+    # finds the combined system velocity vector relative to lab
     def get_pair_v(self):
         X = self.get_inter_particle()
         return X.get_velo()
 
+    # sets the pathway to a given integer
     def set_pathway(self, pathway):
         self.pathway = pathway
 
 
+# a dataclass for managing formed Deuteron attributes
 @dataclass
 class Deuteron(Particle):
     cm_velo: np.ndarray
@@ -90,6 +99,7 @@ class Deuteron(Particle):
     particle: Hadron = field(default=Hadron.DEUTERON, init=False)
     mass: float = field(default=1.875612, init=False)
 
+    # these work the same as those in Pairing, but the class more logically inherits from Particle
     def shift(self, V):
         self.vector.shift_to_v(V)
 
@@ -107,6 +117,7 @@ class EventCatalogue:
         self.events = []
         self.parse_data(filename)
 
+    # parses the data file, transforming it into a logical data structure
     def parse_data(self, filename):
         with open(filename, "r") as f:
             content = f.read()
@@ -119,10 +130,13 @@ class EventCatalogue:
             top = -1
 
         id = 0
+        # splits data into events
         for event in events[1:top]:
             part_list = []
             particles = event.split("\n")
+            # splits events into particles
             for particle in particles:
+                # takes particle data and embeds it into a dataclass
                 raw_data = particle.split()
                 data = [int(raw_data[0]), *map(float, raw_data[1:])]
                 vect = FourVector([data[1], data[2], data[3], data[4]])
@@ -133,6 +147,7 @@ class EventCatalogue:
             pl = np.array(part_list)
             self.events.append(ParticleEvent(id, pl))
 
+    # decodes the PID into a more logical value
     def particle_decode(self, value):
         match value:
             case 2212:
@@ -149,5 +164,6 @@ class EventCatalogue:
 
 
 # %%
+# used for testing
 if __name__ == "__main__":
     pythia_EC = EventCatalogue("deuteron.dat")
