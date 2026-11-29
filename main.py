@@ -113,3 +113,39 @@ plt.legend()
 plt.show()
 
 # %%
+plt.hist(all_path_tps[2], bins=400, color="blue", label=r"$N_{1}N_{2}\to d\pi$")
+plt.xlabel("Transverse Momentum, $p_T$  $(GeV)$")
+plt.ylabel(r"# of Occurrences, $n$")
+plt.title("Distribution of Transverse Momenta")
+plt.xlim([0, 8])
+plt.legend()
+plt.show()
+
+# %%
+plt.hist(all_path_tps[3], bins=400, color="orange", label=r"$pn\to d\pi^{+}\pi^{-}$")
+plt.xlabel("Transverse Momentum, $p_T$  $(GeV)$")
+plt.ylabel(r"# of Occurrences, $n$")
+plt.title("Distribution of Transverse Momenta")
+plt.xlim([0, 8])
+plt.legend()
+plt.show()
+
+# %%
+plt.hist(all_path_tps[0], bins=400, color="green", label=r"$pn\to d\gamma$")
+plt.xlabel("Transverse Momentum, $p_T$  $(GeV)$")
+plt.ylabel(r"# of Occurrences, $n$")
+plt.title("Distribution of Transverse Momenta")
+plt.xlim([0, 8])
+plt.legend()
+plt.show()
+
+# %%
+plt.hist(all_path_tps[1], bins=400, color="red", label=r"$N N\to d\pi^{0}\pi$")
+plt.xlabel("Transverse Momentum, $p_T$  $(GeV)$")
+plt.ylabel(r"# of Occurrences, $n$")
+plt.title("Distribution of Transverse Momenta")
+plt.xlim([0, 8])
+plt.legend()
+plt.show()
+
+# %%
